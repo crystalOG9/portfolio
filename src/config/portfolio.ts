@@ -1,9 +1,8 @@
 /**
  * Central Portfolio Configuration
- * Complete Architecture - Phases 03 through 18
  *
- * All personal data and portfolio content resides in this file.
- * UI components must NEVER hard-code personal data.
+ * Single source of truth for Piyush Pawar's personal data,
+ * capabilities, process, projects, and contact details.
  */
 
 import type { PortfolioConfig } from "@/types";
@@ -14,256 +13,246 @@ export const portfolioConfig: PortfolioConfig = {
   personal: {
     name: "Piyush Pawar",
     displayName: "Piyush Pawar",
-    role: "Frontend Developer · Creative Developer · AI & Automation",
+    eyebrow: "Frontend Developer · Creative 3D & AI Automation",
+    scriptGreeting: "hello,",
+    headlinePrefix: "I turn ideas into digital experiences that feel ",
+    headlineEmphasis: "intentional.",
+    headlineSuffix: "",
+    role: "Frontend Developer & Creative Engineer",
     currentRole: "B.Tech Computer Science Student",
-    primaryIdentity:
-      "Frontend Developer + Creative Developer + AI / Automation Builder",
-    tagline:
-      "Engineering immersive digital experiences through the convergence of modern frontend architecture, 3D graphics, motion choreography, and intelligent AI automation.",
+    lede: "Crafting tactile web interfaces, interactive 3D experiences, and thoughtful AI systems with editorial clarity and human warmth.",
+    aboutHeadline: "Part engineer, part creative builder, always learning.",
     bio: [
-      "I'm Piyush, a Computer Science student and developer who enjoys building things that combine technology, creativity, and interaction. I started with web development and gradually became interested in 3D experiences, AI, automation, and the small details that make digital products feel different.",
-      "I don't want to build websites that simply work. I want to build experiences that feel intentional — clean interfaces, meaningful interactions, smooth animations, and products that people actually enjoy using.",
-      "Right now, I'm exploring modern web development, 3D on the web, AI-powered systems, and automation. I'm constantly experimenting with new technologies and turning ideas into real projects.",
+      "I'm Piyush, a Computer Science student and developer who enjoys building things that combine technology, creativity, and interaction. I started with web development and gradually grew fascinated by 3D on the web, motion choreography, AI, and the quiet details that make digital products feel distinct.",
+      "I don't want to build websites that simply function. I want to build experiences that feel deliberate — clean typography, grounded spacing, meaningful interactions, smooth physics, and products people genuinely enjoy using.",
+      "Right now, I'm deepening my foundations in Computer Science while experimenting with modern frontend architecture, lightweight real-time geometry, and practical automation systems.",
     ],
     interests: [
       "Web Development",
-      "UI/UX",
-      "3D Web Experiences",
-      "Creative Development",
+      "UI / UX Craft",
+      "Interactive 3D",
       "Web Animations",
       "AI & Automation",
-      "Interactive Experiences",
-      "Modern Frontend",
+      "Design Systems",
     ],
-    statusTag: "Available for new projects",
-    heroBadge: "Available for new projects",
-    heroGreeting: "Hi, I'm",
-    heroName: "Piyush Pawar",
-    heroRole: "Frontend & Creative Developer",
-    heroActionWord: "crafting",
-    heroRotatingWords: ["Scalable", "Modern", "Reliable", "Interactive"],
-    heroEndingText: "web & mobile products.",
-    heroStatement: "Frontend & Creative Developer crafting scalable web & mobile products.",
+    statusText: "Available for new projects",
     location: "India · Open to Remote",
     email: "pawarpiyush172@gmail.com",
     availableForWork: true,
-    resumeUrl: "#",
     socials: {
       instagram: "https://www.instagram.com/piyuxh.3xe/",
     },
   },
 
   navigation: [
-    { id: "home", label: "Home", href: "#hero" },
     { id: "about", label: "About", href: "#about" },
-    { id: "service", label: "Service", href: "#service" },
-    { id: "work", label: "Work", href: "#work" },
+    { id: "skills", label: "Skills", href: "#skills" },
+    { id: "process", label: "Process", href: "#process" },
+    { id: "work", label: "Projects", href: "#work" },
     { id: "contact", label: "Contact", href: "#contact" },
   ],
 
-  skills: [
+  inkThemes: [
     {
-      id: "programming",
-      title: "Programming Languages",
-      skills: [
-        { id: "c", name: "C", category: "programming" },
-        { id: "cpp", name: "C++", category: "programming" },
-        { id: "java", name: "Java", category: "programming" },
-        { id: "python", name: "Python", category: "programming" },
-        { id: "javascript-lang", name: "JavaScript", category: "programming" },
-      ],
+      id: "blue-black",
+      label: "Blue-black",
+      ink: "#1b2560",
+      inkDeep: "#121a47",
+      muted: "#4d5478",
+      subtle: "#6d7491",
+      line: "rgba(27, 37, 96, 0.16)",
+      lineStrong: "rgba(27, 37, 96, 0.30)",
+      paperLine: "rgba(27, 37, 96, 0.055)",
+      accent: "#8c1d27",
     },
+  ],
+
+  capabilities: [
     {
       id: "frontend",
+      number: "01",
       title: "Frontend Engineering",
-      skills: [
-        { id: "html", name: "HTML5", category: "frontend" },
-        { id: "css", name: "CSS3", category: "frontend" },
-        { id: "javascript-fe", name: "JavaScript (ES6+)", category: "frontend" },
-        { id: "react", name: "React", category: "frontend" },
-        { id: "nextjs", name: "Next.js", category: "frontend" },
-      ],
+      summary:
+        "Semantic, responsive web interfaces built with crisp layout rhythm, strict typing, and fast rendering.",
+      skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Next.js"],
     },
     {
-      id: "backend",
-      title: "Backend & Databases",
-      skills: [
-        { id: "php", name: "PHP", category: "backend" },
-        { id: "sql", name: "SQL", category: "backend" },
-        { id: "mysql", name: "MySQL", category: "backend" },
-        { id: "mongodb", name: "MongoDB", category: "backend" },
-      ],
+      id: "creative-3d",
+      number: "02",
+      title: "Interactive 3D & WebGL",
+      summary:
+        "Lightweight geometric visuals, real-time Canvas projections, and WebGL studies tuned for smooth frame pacing.",
+      skills: ["Three.js", "React Three Fiber", "WebGL", "Canvas 2D", "3D Interactions"],
     },
     {
-      id: "creative",
-      title: "Creative Development & 3D",
-      skills: [
-        { id: "threejs", name: "Three.js", category: "creative" },
-        { id: "r3f", name: "React Three Fiber", category: "creative" },
-        { id: "gsap", name: "GSAP", category: "creative" },
-        { id: "webgl", name: "WebGL", category: "creative" },
-        { id: "3d-interactions", name: "3D Interactions", category: "creative" },
-        { id: "scroll-animation", name: "Scroll-Based Motion", category: "creative" },
-        { id: "interactive-ui", name: "Interactive UI Systems", category: "creative" },
-      ],
+      id: "motion-ui",
+      number: "03",
+      title: "Motion & UI Craft",
+      summary:
+        "Tactile micro-interactions, spring physics, and scroll choreography that guide attention without clutter.",
+      skills: ["GSAP", "Motion", "Scroll-Based Motion", "Interactive UI Systems", "CSS Modules"],
     },
     {
-      id: "tools",
-      title: "Tools & Platforms",
-      skills: [
-        { id: "git", name: "Git", category: "tools" },
-        { id: "github", name: "GitHub", category: "tools" },
-        { id: "vscode", name: "VS Code", category: "tools" },
-        { id: "vercel", name: "Vercel", category: "tools" },
-        { id: "supabase", name: "Supabase", category: "tools" },
-        { id: "n8n", name: "n8n Automation", category: "tools" },
-        { id: "powerbi", name: "Power BI", category: "tools" },
-        { id: "tableau", name: "Tableau", category: "tools" },
-      ],
+      id: "programming",
+      number: "04",
+      title: "Programming & CS Foundations",
+      summary:
+        "Grounded problem-solving across data structures, algorithms, operating systems, and database theory.",
+      skills: ["C", "C++", "Java", "Python", "Data Structures", "Algorithms"],
+    },
+    {
+      id: "backend-automation",
+      number: "05",
+      title: "Backend, Data & AI Automation",
+      summary:
+        "Structured databases, webhook pipelines, and practical workflow automation connecting APIs and tools.",
+      skills: ["PHP", "SQL", "MySQL", "MongoDB", "Supabase", "n8n Automation", "Git", "GitHub", "Vercel", "Power BI", "Tableau"],
+    },
+  ],
+
+  process: [
+    {
+      id: "talk",
+      number: "01",
+      label: "Discovery & Planning",
+      title: "Talk",
+      description:
+        "Understand the idea, audience, constraints, and goals before reaching for any framework.",
+    },
+    {
+      id: "sketch",
+      number: "02",
+      label: "Design & Direction",
+      title: "Sketch",
+      description:
+        "Shape typography, layout hierarchy, user flow, and interactive feel into a deliberate blueprint.",
+    },
+    {
+      id: "build",
+      number: "03",
+      label: "Engineering & Motion",
+      title: "Build",
+      description:
+        "Write clean, modular components with responsive structure, accessible controls, and smooth interactions.",
+    },
+    {
+      id: "launch",
+      number: "04",
+      label: "Testing & Delivery",
+      title: "Launch",
+      description:
+        "Verify builds, polish edge cases, optimize performance, and deploy the finished experience.",
     },
   ],
 
   projects: [
     {
       id: "spartan",
-      slug: "spartan-ai-automation",
+      number: "01",
       title: "SPARTAN",
+      subtitle: "Custom Automation Systems Studio",
+      category: "Automation & Web",
       summary:
-        "Flagship AI automation platform designed to orchestrate complex business workflows, autonomous task pipelines, and intelligent system operations.",
-      description:
-        "An enterprise-grade exploration into autonomous business logic and intelligent workflows, combining modern reactive web interfaces, n8n orchestration, and Supabase for real-time data persistence.",
-      category: "AI Automation Platform",
-      technologies: ["Next.js", "React", "TypeScript", "n8n", "Supabase", "AI Automation", "REST APIs", "Tailwind CSS"],
-      featured: true,
+        "A two-person technical studio building custom automation systems around email, WhatsApp, spreadsheets, CRMs, ERPs, databases, and APIs — keeping people in control of critical decisions.",
+      highlights: [
+        "Multi-page studio platform covering services, workflow walkthroughs, about, and project intake.",
+        "Validated workflow intake API persisting submissions to Supabase with Resend email alerts.",
+        "60-second n8n-style ecosystem walkthrough video produced with Remotion.",
+      ],
+      technologies: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "Supabase",
+        "Resend",
+        "Remotion",
+      ],
+      image: "/projects/spartan.jpg",
+      imageAlt: "Preview mockup of the SPARTAN custom automation studio website",
     },
     {
-      id: "ridebridge",
-      slug: "ridebridge",
-      title: "RideBridge",
+      id: "freelanceflow",
+      number: "02",
+      title: "FreelanceFlow",
+      subtitle: "Client CRM, Time Tracking & PDF Invoicing SaaS",
+      category: "Full-Stack SaaS",
       summary:
-        "Carpooling and ride-sharing platform concept focusing on accessible shared transit and modern product UI.",
-      description:
-        "A product-driven interface designed for communal mobility, emphasizing clean user flows, route coordination, and responsive layouts across all viewports.",
-      category: "Carpooling & Mobility",
-      technologies: ["React", "TypeScript", "UI/UX", "Responsive Design"],
-      featured: true,
+        "A multi-tenant B2B SaaS workspace for independent freelancers and creative studios to manage clients, projects, live stopwatch hours, revenue analytics, and PDF invoices.",
+      highlights: [
+        "Persistent dual-state stopwatch reconciled against server-side SQLite UTC timestamps.",
+        "BigInt minor-unit invoice math with atomic double-billing locks and idempotency keys.",
+        "Multi-tenant JWT auth, Free/Pro tier gates, Recharts analytics, and PDFKit export.",
+      ],
+      technologies: [
+        "React 19",
+        "Vite 8",
+        "Tailwind CSS v4",
+        "Motion",
+        "Recharts",
+        "Node.js 22",
+        "Express 4",
+        "SQLite",
+        "PDFKit",
+      ],
+      image: "/projects/freelanceflow.jpg",
+      imageAlt: "Preview mockup of the FreelanceFlow SaaS dashboard and invoice view",
     },
     {
-      id: "creative-web-experiments",
-      slug: "creative-web-experiments",
-      title: "Creative Web Experiments",
+      id: "artisans-corner",
+      number: "03",
+      title: "Artisan's Corner",
+      subtitle: "Multi-Vendor Handmade Goods Marketplace",
+      category: "Full-Stack E-Commerce",
       summary:
-        "Ongoing experimental playground showcasing real-time 3D, WebGL shaders, and interactive animations.",
-      description:
-        "A specialized laboratory for testing bleeding-edge web techniques, from particle simulations and Three.js scenes to physics-based UI micro-interactions.",
-      category: "Creative Lab & 3D",
-      technologies: ["Three.js", "WebGL", "GSAP", "React", "Interactive Canvas"],
-      featured: true,
+        "A multi-vendor marketplace connecting independent makers across ceramics, textiles, woodwork, leatherwork, and fine metals with buyers through editorial storefronts and Stripe checkout.",
+      highlights: [
+        "Atomic MongoDB inventory decrements with automatic rollback on partial depletion.",
+        "Magic-byte upload validation, constant-time auth checks, and tiered Helmet/rate limiting.",
+        "Maker studio dashboard with sales analytics, fulfillment tracking, and payout ledgers.",
+      ],
+      technologies: [
+        "React 18",
+        "TypeScript",
+        "Vite 6",
+        "Redux Toolkit",
+        "Tailwind CSS",
+        "Express 4",
+        "MongoDB",
+        "Stripe",
+        "Cloudinary",
+      ],
+      image: "/projects/artisans-corner.jpg",
+      imageAlt: "Preview mockup of the Artisan's Corner handmade marketplace",
+      linkLabel: "Visit artisans-corner-web-three.vercel.app",
+      liveUrl: "https://artisans-corner-web-three.vercel.app/",
     },
   ],
 
-  experience: [
-    {
-      id: "spartan-platform",
-      role: "Lead Architect & Developer · SPARTAN",
-      company: "AI Automation & Autonomous Workflow Platform",
-      period: "Main Project",
-      current: true,
-      highlights: [
-        "Architecting and deploying SPARTAN, an AI automation platform engineered to streamline end-to-end business workflows and autonomous task pipelines.",
-        "Building high-performance reactive web interfaces using Next.js, React, and TypeScript with real-time data synchronization via Supabase.",
-        "Designing intelligent multi-step automation workflows and webhooks integration utilizing n8n and REST APIs.",
-        "Crafting intuitive, dark-mode-first user experiences with tactile micro-interactions and responsive layouts.",
-      ],
-      technologies: ["Next.js", "React", "TypeScript", "n8n", "Supabase", "AI Automation", "REST APIs", "Tailwind CSS"],
-    },
-    {
-      id: "academic-cs",
-      role: "B.Tech in Computer Science",
-      company: "Undergraduate Degree · Computer Science & Engineering",
-      period: "Academic Foundation",
-      current: true,
-      highlights: [
-        "Pursuing Bachelor of Technology in Computer Science, building deep computational and algorithmic problem-solving rigor.",
-        "Strengthening core foundations across Data Structures & Algorithms, Database Management Systems (DBMS), and Operating Systems.",
-        "Implementing problem-solving architectures and algorithmic logic in C, C++, Java, and Python.",
-        "Translating foundational computer science theory directly into production-quality software and modern web architectures.",
-      ],
-      technologies: ["C", "C++", "Java", "Python", "Data Structures", "Algorithms", "SQL", "DBMS"],
-    },
-    {
-      id: "creative-interactive",
-      role: "Creative Developer & 3D Interactive Web",
-      company: "Independent Projects & Creative Systems",
-      period: "Creative Engineering",
-      current: false,
-      highlights: [
-        "Engineering real-time 3D web graphics, procedural particle physics, and WebGL shader experiences using Three.js.",
-        "Choreographing dynamic scroll-driven motions and fluid micro-animations using GSAP and modern CSS architecture.",
-        "Exploring cross-platform application patterns and mobile interface design with React Native.",
-        "Employing modern Git version control, collaborative workflows, and automated deployment pipelines.",
-      ],
-      technologies: ["Three.js", "WebGL", "GSAP", "React", "React Native", "Git"],
-    },
-  ],
+  lab: [],
 
   education: [
     {
       id: "btech-cs",
       degree: "Bachelor of Technology in Computer Science",
       institution: "Undergraduate Engineering Degree",
-      period: "Undergraduate Program",
+      period: "In Progress",
       highlights: [
-        "Core coursework in Operating Systems, Algorithms, Computer Networks, and Object-Oriented Programming.",
-        "Continuous personal R&D in web technologies, UI/UX interaction design, and creative coding.",
+        "Core coursework in Data Structures & Algorithms, DBMS, Operating Systems, and Computer Networks.",
+        "Independent R&D in modern frontend architecture, interactive UI systems, and AI workflow automation.",
       ],
     },
   ],
 
-  achievements: [
-    {
-      id: "creative-tech-initiative",
-      title: "Full-Stack & Creative Engineering Showcase",
-      issuer: "Independent R&D",
-      description:
-        "Recognized for innovative synthesis of modern frontend engineering, real-time 3D web technologies, and automated workflow design.",
-    },
-  ],
-
-  experiments: [
-    {
-      id: "particles-mesh",
-      title: "Ambient Gravity Particle Simulation",
-      summary:
-        "Lightweight 2D canvas particle field with subtle pointer inertia and gravitational attraction.",
-      technologies: ["HTML5 Canvas", "TypeScript", "Physics Math"],
-      highlight: true,
-    },
-    {
-      id: "three-wireframe-polyhedron",
-      title: "Interactive 3D Geometric Core",
-      summary:
-        "Real-time Three.js rotating icosahedron with point vertices, responsive lighting, and mouse parallax.",
-      technologies: ["Three.js", "WebGL", "Vectors"],
-      highlight: true,
-    },
-    {
-      id: "staggered-kinetic-type",
-      title: "Kinetic Typography & Text Revealer",
-      summary:
-        "Physics-inspired text reveal splitting sentences into staggered floating typography modules.",
-      technologies: ["CSS3 Keyframes", "React 19", "DOM"],
-      highlight: true,
-    },
-    {
-      id: "magnetic-cursor-follower",
-      title: "Dual-Layer Spring Physics Cursor",
-      summary:
-        "Subtle pointer with outer lerped spring follower and magnetic element expansion.",
-      technologies: ["RequestAnimationFrame", "Custom Hooks", "CSS Tokens"],
-      highlight: true,
-    },
-  ],
+  contact: {
+    scriptEyebrow: "contact",
+    headline: "Have an idea? Let's bring it to life.",
+    emailLabel: "Email",
+    locationLabel: "Location",
+    socialLabel: "Instagram",
+    signoff: "Piyush",
+    sealMonogram: "P",
+  },
 
   features: defaultFeatureFlags,
   seo: siteConfig,

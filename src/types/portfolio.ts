@@ -1,9 +1,8 @@
 /**
  * Portfolio Data & Content Type Definitions
- * Phase 02 - Personal Information, Visual Identity & Initial Motion
+ * Warm Editorial Rebuild
  *
- * Defines the complete structure for centralized portfolio configuration,
- * ensuring all content is strictly decoupled from presentation components.
+ * Central schema decoupled from presentation components.
  */
 
 export interface SocialLinks {
@@ -15,28 +14,37 @@ export interface SocialLinks {
   [key: string]: string | undefined;
 }
 
+export interface InkThemeOption {
+  id: "blue-black" | "forest" | "sepia" | "burgundy";
+  label: string;
+  ink: string;
+  inkDeep: string;
+  muted: string;
+  subtle: string;
+  line: string;
+  lineStrong: string;
+  paperLine: string;
+  accent: string;
+}
+
 export interface PersonalInfo {
   name: string;
   displayName: string;
+  eyebrow: string;
+  scriptGreeting: string;
+  headlinePrefix: string;
+  headlineEmphasis: string;
+  headlineSuffix: string;
   role: string;
   currentRole: string;
-  primaryIdentity: string;
-  tagline: string;
+  lede: string;
+  aboutHeadline: string;
   bio: string[];
   interests: string[];
-  statusTag?: string;
-  heroBadge?: string;
-  heroGreeting?: string;
-  heroName?: string;
-  heroRole?: string;
-  heroActionWord?: string;
-  heroRotatingWords?: string[];
-  heroEndingText?: string;
-  heroStatement?: string;
+  statusText: string;
   location: string;
   email: string;
   availableForWork: boolean;
-  resumeUrl?: string;
   socials: SocialLinks;
 }
 
@@ -47,107 +55,47 @@ export interface NavItem {
   isExternal?: boolean;
 }
 
-export type SkillCategoryType =
-  | "programming"
-  | "frontend"
-  | "backend"
-  | "creative"
-  | "tools"
-  | "languages"
-  | "creative-3d"
-  | "tools-devops"
-  | "other";
-
-export interface SkillItem {
+export interface CapabilityGroup {
   id: string;
-  name: string;
-  category: SkillCategoryType;
-  level?: "beginner" | "intermediate" | "advanced" | "expert";
-  icon?: string;
-}
-
-export interface SkillCategoryGroup {
-  id: SkillCategoryType;
-  title: string;
-  skills: SkillItem[];
-}
-
-export type ProjectCategory =
-  | "full-stack"
-  | "frontend"
-  | "creative-3d"
-  | "mobile"
-  | "experiment"
-  | "AI Automation Platform"
-  | "Carpooling & Mobility"
-  | "Healthcare & Social Platform"
-  | "Creative Lab & 3D"
-  | string;
-
-export interface ProjectItem {
-  id: string;
-  slug: string;
+  number: string;
   title: string;
   summary: string;
-  description: string;
-  category: ProjectCategory;
-  year?: number | string;
-  technologies: string[];
-  featured: boolean;
-  image?: string;
-  video?: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  caseStudyUrl?: string;
+  skills: string[];
 }
 
-export interface ExperienceItem {
+export interface ProcessStage {
   id: string;
-  role: string;
-  company: string;
-  location?: string;
-  period: string;
-  current?: boolean;
-  highlights: string[];
-  technologies?: string[];
+  number: string;
+  label: string;
+  title: string;
+  description: string;
 }
 
 export interface EducationItem {
   id: string;
   degree: string;
   institution: string;
-  location?: string;
   period: string;
-  highlights?: string[];
+  highlights: string[];
 }
 
-export interface AchievementItem {
-  id: string;
+export interface LabExperimentMeta {
+  id: "gravity" | "spring" | "solids";
+  number: string;
   title: string;
-  issuer: string;
-  date?: string;
-  description?: string;
-  url?: string;
-}
-
-export interface LabExperimentItem {
-  id: string;
-  title: string;
-  summary: string;
+  subtitle: string;
+  description: string;
   technologies: string[];
-  demoUrl?: string;
-  githubUrl?: string;
-  date?: string;
-  highlight?: boolean;
 }
 
-export interface FeatureFlags {
-  ENABLE_3D: boolean;
-  ENABLE_CUSTOM_CURSOR: boolean;
-  ENABLE_SMOOTH_SCROLL: boolean;
-  ENABLE_PAGE_TRANSITIONS: boolean;
-  ENABLE_BACKGROUND_EFFECTS: boolean;
-  REDUCED_MOTION_MODE: boolean;
+export interface ContactConfig {
+  scriptEyebrow: string;
+  headline: string;
+  emailLabel: string;
+  locationLabel: string;
+  socialLabel: string;
+  signoff: string;
+  sealMonogram: string;
 }
 
 export interface SeoConfig {
@@ -155,20 +103,41 @@ export interface SeoConfig {
   description: string;
   url: string;
   siteName: string;
-  ogImage?: string;
-  twitterHandle?: string;
   locale: string;
+}
+
+export interface FeatureFlags {
+  ENABLE_DRAFTING_STUDY: boolean;
+  ENABLE_INK_SWITCHER: boolean;
+  ENABLE_DOODLE_MODE: boolean;
+  ENABLE_SMOOTH_SCROLL: boolean;
+}
+
+export interface ProjectItem {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
+  image: string;
+  imageAlt: string;
+  linkLabel?: string;
+  liveUrl?: string;
 }
 
 export interface PortfolioConfig {
   personal: PersonalInfo;
   navigation: NavItem[];
-  skills: SkillCategoryGroup[];
+  inkThemes: InkThemeOption[];
+  capabilities: CapabilityGroup[];
+  process: ProcessStage[];
   projects: ProjectItem[];
-  experience: ExperienceItem[];
+  lab: LabExperimentMeta[];
   education: EducationItem[];
-  achievements: AchievementItem[];
-  experiments: LabExperimentItem[];
+  contact: ContactConfig;
   features: FeatureFlags;
   seo: SeoConfig;
 }

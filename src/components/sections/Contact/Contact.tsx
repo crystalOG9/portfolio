@@ -1,129 +1,120 @@
 "use client";
 
 import React, { useState } from "react";
-import { getPersonalInfo } from "@/data";
-import { Container, SectionHeader, Button } from "@/components/ui";
-import { FadeIn } from "@/components/animations";
+import { getContactConfig, getPersonalInfo } from "@/data";
 import styles from "./contact.module.css";
 
-/**
- * Contact Section Component
- * High-visibility styling with clear input visibility & direct channels
- */
 export function Contact() {
   const personal = getPersonalInfo();
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const contact = getContactConfig();
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-
-    // Generate mailto link
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
-    <section id="contact" className={`portfolio-section ${styles.contactSection}`}>
-      <Container>
-        <FadeIn delay={100}>
-          <SectionHeader
-            tag="Get In Touch"
-            title="Initiate a Collaboration"
-            subtitle="Interested in building innovative web experiences, exploring AI automation workflows, or discussing full-stack engineering?"
-          />
-        </FadeIn>
+    <section
+      id="contact"
+      className="editorial-section"
+      aria-labelledby="contact-heading"
+    >
+      <div className="container">
+        <span className="script-eyebrow" aria-hidden="true">
+          {contact.scriptEyebrow}
+        </span>
 
-        <div className={styles.contentRow}>
-          {/* Message Form aligned to left corner */}
-          <FadeIn delay={200} className={styles.formWrapper}>
-            <form onSubmit={handleSubmit} className={styles.formPanel}>
-              <div>
-                <h3 className={styles.formTitle}>Send a Message</h3>
-                <p className={styles.formSubtitle}>
-                  Have an idea, project, or question? Send a message and I&apos;ll get back to you promptly.
-                </p>
+        <div className={styles.letter}>
+          <div className={styles.grid}>
+            <div className={styles.left}>
+              <h2 id="contact-heading" className={styles.headline}>
+                {contact.headline}
+              </h2>
+
+              <div className={styles.signoffWrap}>
+                <span className={styles.signoffMeta}>Warm regards,</span>
+                <span className={styles.signoff}>{contact.signoff}</span>
               </div>
+            </div>
 
-              <div className={styles.formGroup}>
-                <label htmlFor="contact-name" className={styles.fieldLabel}>
-                  <span>Your Name</span>
-                  <span className={styles.requiredStar}>*</span>
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  placeholder="Enter your name"
-                  className={styles.inputField}
-                />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label htmlFor="contact-email" className={styles.fieldLabel}>
-                  <span>Your Email</span>
-                  <span className={styles.requiredStar}>*</span>
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  placeholder="Enter your email address"
-                  className={styles.inputField}
-                />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label htmlFor="contact-message" className={styles.fieldLabel}>
-                  <span>Message</span>
-                  <span className={styles.requiredStar}>*</span>
-                </label>
-                <textarea
-                  id="contact-message"
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  placeholder="Type your message here..."
-                  className={styles.textareaField}
-                />
-              </div>
-
-              <div className={styles.formActions}>
-                <Button type="submit" size="md">
-                  {submitted ? "Launching Mail Client..." : "Send Message ↗"}
-                </Button>
-
-                <div className={styles.directChannels}>
-                  <a
-                    href={`mailto:${personal.email}`}
-                    className={styles.directEmailPill}
-                    title="Send email directly"
-                  >
-                    <span>✉</span>
-                    <span>{personal.email}</span>
-                  </a>
+            <div className={styles.right}>
+              <div className={styles.fields}>
+                <div className={styles.field}>
+                  <p className={styles.label}>{contact.emailLabel}</p>
+                  <div className={styles.emailRow}>
+                    <a className={styles.email} href={`mailto:${personal.email}`}>
+                      {personal.email}
+                    </a>
+                    <button
+                      type="button"
+                      className={styles.copyBtn}
+                      onClick={handleCopy}
+                      aria-live="polite"
+                    >
+                      {copied ? "Copied" : "Copy"}
+                    </button>
+                  </div>
                 </div>
+
+                <div className={styles.field}>
+                  <p className={styles.label}>{contact.locationLabel}</p>
+                  <p className={styles.valueText}>{personal.location}</p>
+                </div>
+
+                {personal.socials.instagram && (
+                  <div className={styles.field}>
+                    <p className={styles.label}>{contact.socialLabel}</p>
+                    <a
+                      className={styles.socialLink}
+                      href={personal.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      @piyuxh.3xe <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                )}
               </div>
-            </form>
-          </FadeIn>
+
+              <div className={styles.sealRow}>
+                <svg
+                  className={styles.waxSeal}
+                  viewBox="0 0 80 80"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="40" cy="40" r="36" fill="rgba(10, 24, 46, 0.86)" stroke="var(--wax)" strokeWidth="1.5" />
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="29"
+                    fill="none"
+                    stroke="rgba(226, 190, 118, 0.48)"
+                    strokeWidth="1.1"
+                  />
+                  <text
+                    x="40"
+                    y="50"
+                    textAnchor="middle"
+                    fill="#eef5ff"
+                    fontFamily="Georgia, 'Times New Roman', serif"
+                    fontSize="30"
+                    fontWeight="600"
+                  >
+                    {contact.sealMonogram}
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

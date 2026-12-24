@@ -1,0 +1,38 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding: var(--space-8) 0;
+  background-color: rgba(1, 4, 10, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.copy {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--subtle);
+  letter-spacing: 0.04em;
+}
+
+.backToTop {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.backToTop:hover {
+  transform: translateY(-2px);
+}

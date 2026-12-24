@@ -1,6 +1,5 @@
 /**
  * Baseline CSS Reset & Normalization
- * Phase 01 - Foundation & Architecture
  */
 
 *,
@@ -13,8 +12,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  tab-size: 4;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+  background-color: var(--paper);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -34,13 +34,14 @@ html {
 
 body {
   min-height: 100vh;
-  line-height: var(--leading-normal, 1.5);
+  line-height: 1.6;
   font-family: var(--font-sans);
-  background-color: var(--bg-primary, #0a0a0c);
-  color: var(--text-primary, #f4f4f7);
+  background-color: var(--paper);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: color var(--duration-normal) var(--ease-editorial);
 }
 
 img,
@@ -74,4 +75,14 @@ a {
 ul,
 ol {
   list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--ink);
+  color: var(--paper);
 }

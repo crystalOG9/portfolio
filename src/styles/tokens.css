@@ -1,140 +1,91 @@
 /**
- * Design Tokens
- * Phase 02 - Personal Information, Visual Identity & Initial Motion
- *
- * Centralized design system variables for colors, typography, spacing,
- * border radius, shadows, motion, and layout layers.
+ * Design Tokens — Deep-Ocean Editorial Glass System
+ * Harmonized with animation 2 (Underwater Crystal Dive)
  */
 
 :root {
-  /* =========================================================================
-     Color System (Cinematic Deep Dark + Electric Accent)
-     ========================================================================= */
-  --bg-primary: #08080a;
-  --bg-secondary: #0d0d12;
-  --bg-surface: #121219;
-  --bg-surface-hover: #181824;
-  --bg-elevated: #1a1a26;
-  --bg-glass: rgba(18, 18, 25, 0.7);
+  /* Abyssal Ocean Surfaces & Frosted Glass */
+  --paper: #02050c;
+  --paper-2: rgba(12, 24, 44, 0.56);
+  --paper-card: rgba(7, 16, 32, 0.52);
+  --paper-elevated: rgba(6, 14, 28, 0.68);
+  --paper-glass: rgba(3, 8, 18, 0.72);
+  --paper-line: rgba(207, 230, 255, 0.05);
 
-  --text-primary: #f8f8fa;
-  --text-secondary: #9da1b0;
-  --text-muted: #5e6173;
-  --text-inverse: #08080a;
+  /* Luminous Pearl & Ice Typography */
+  --ink: #eef5ff;
+  --ink-deep: #cfe6ff;
+  --text: var(--ink);
+  --muted: #b4c7df;
+  --subtle: #88a0bd;
 
-  /* Primary Accent: Electric Indigo / Cyan Hybrid */
-  --accent-primary: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-cyan: #06b6d4;
-  --accent-muted: rgba(99, 102, 241, 0.12);
-  --accent-glow: rgba(99, 102, 241, 0.35);
-  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
-  --accent-gradient-text: linear-gradient(135deg, #ffffff 30%, #a5b4fc 70%, #06b6d4 100%);
+  /* Underwater Accents (matched to PALETTE in utils.js) */
+  --wax: #5fd4c8;
+  --wax-deep: #3fa89e;
+  --gold: #e2be76;
+  --gold-soft: rgba(226, 190, 118, 0.22);
+  --status-available: #5fd4c8;
 
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-default: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --border-accent: rgba(99, 102, 241, 0.4);
+  /* Translucent Hairlines */
+  --line: rgba(207, 230, 255, 0.16);
+  --line-strong: rgba(207, 230, 255, 0.30);
 
-  /* Status Colors */
-  --status-success: #10b981;
-  --status-warning: #f59e0b;
-  --status-error: #ef4444;
+  /* Typography Families (injected via next/font/google in layout.tsx) */
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-script: var(--font-caveat), "Brush Script MT", cursive;
 
-  /* =========================================================================
-     Typography System
-     ========================================================================= */
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
-  --font-display: "Outfit", "Plus Jakarta Sans", var(--font-sans);
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: clamp(2.4rem, 4.7vw, 4.1rem);
 
-  --text-xs: 0.75rem;     /* 12px */
-  --text-sm: 0.875rem;    /* 14px */
-  --text-base: 1rem;       /* 16px */
-  --text-lg: 1.125rem;    /* 18px */
-  --text-xl: 1.25rem;     /* 20px */
-  --text-2xl: 1.5rem;     /* 24px */
-  --text-3xl: 1.875rem;   /* 30px */
-  --text-4xl: 2.25rem;    /* 36px */
-  --text-5xl: 3rem;       /* 48px */
-  --text-6xl: 3.75rem;    /* 60px */
-  --text-7xl: 4.5rem;     /* 72px */
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
-  --font-regular: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
-  --font-bold: 700;
-  --font-black: 800;
-
-  --leading-tight: 1.1;
-  --leading-snug: 1.25;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.7;
-
-  /* =========================================================================
-     Spacing Scale
-     ========================================================================= */
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-5: 1.25rem;   /* 20px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
-  --space-10: 2.5rem;   /* 40px */
-  --space-12: 3rem;     /* 48px */
-  --space-16: 4rem;     /* 64px */
-  --space-20: 5rem;     /* 80px */
-  --space-24: 6rem;     /* 96px */
-  --space-32: 8rem;     /* 128px */
-
-  /* =========================================================================
-     Border Radius
-     ========================================================================= */
-  --radius-xs: 0.25rem;   /* 4px */
-  --radius-sm: 0.375rem;  /* 6px */
-  --radius-md: 0.5rem;    /* 8px */
-  --radius-lg: 0.75rem;   /* 12px */
-  --radius-xl: 1rem;      /* 16px */
-  --radius-2xl: 1.5rem;   /* 24px */
+  /* Radii */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius-full: 9999px;
 
-  /* =========================================================================
-     Elevation & Shadows
-     ========================================================================= */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.7);
-  --shadow-glow: 0 0 32px -4px var(--accent-glow);
-  --shadow-glow-cyan: 0 0 32px -4px rgba(6, 182, 212, 0.3);
+  /* Elevation */
+  --shadow-paper: 0 18px 42px -28px rgba(0, 0, 0, 0.75);
+  --shadow-letter: 0 28px 64px -32px rgba(0, 0, 0, 0.85);
+  --shadow-seal: 0 10px 24px -8px rgba(95, 212, 200, 0.45);
 
-  /* =========================================================================
-     Motion & Transitions
-     ========================================================================= */
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 400ms;
-  --duration-deliberate: 700ms;
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 460ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Full-width Layout */
+  --container-max: 100%;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-height: 76px;
 
-  /* =========================================================================
-     Layout & Z-Index
-     ========================================================================= */
-  --container-max: 1200px;
-  --container-padding: 1.5rem;
-
-  --z-negative: -1;
-  --z-base: 1;
-  --z-ambient: 10;
-  --z-orb: 15;
-  --z-content: 20;
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-modal: 500;
-  --z-cursor: 99999;
+  /* Layers */
+  --z-base: 0;
+  --z-content: 10;
+  --z-nav: 200;
+  --z-drawer: 300;
 }

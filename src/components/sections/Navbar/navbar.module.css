@@ -1,0 +1,200 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  height: 72px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 15, 0.76) 0%,
+    rgba(2, 6, 15, 0.34) 68%,
+    rgba(2, 6, 15, 0) 100%
+  );
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--duration-normal) var(--ease-editorial),
+    border-color var(--duration-normal) var(--ease-editorial),
+    backdrop-filter var(--duration-normal) var(--ease-editorial);
+}
+
+.headerScrolled {
+  background: rgba(3, 9, 20, 0.82);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+/* Uppercase tracked serif wordmark with antique-gold underline */
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 1.25vw, 1.16rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #f4f8ff;
+  text-shadow: 0 2px 14px rgba(2, 5, 12, 0.85);
+  padding: 0 0 6px;
+  padding-right: 0.28em;
+  border-bottom: 1.5px solid var(--gold);
+  white-space: nowrap;
+  transition:
+    opacity var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.wordmark:hover {
+  opacity: 0.84;
+  border-bottom-color: var(--wax);
+}
+
+/* Flat editorial nav links */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.35rem, 2.8vw, 2.4rem);
+}
+
+.navLink {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  color: #cad9ec;
+  text-shadow: 0 2px 12px rgba(2, 5, 12, 0.9);
+  padding: 4px 0;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-normal) var(--ease-editorial);
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: #ffffff;
+}
+
+.navLink:hover::after,
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+/* Mobile toggle */
+.menuButton {
+  display: none;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Mobile Drawer */
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background-color: rgba(1, 4, 12, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobileDrawer {
+  width: min(300px, 84vw);
+  height: 100%;
+  background-color: rgba(4, 11, 24, 0.95);
+  border-left: 1px solid var(--line-strong);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  box-shadow: var(--shadow-letter);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawerTitle {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.drawerClose {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.drawerClose:hover {
+  color: var(--ink);
+}
+
+.drawerList {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawerIndex {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-block;
+  }
+}

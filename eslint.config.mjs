@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored Three.js animation engine modules from D:\PROJECTS\work\animation 2
+    "src/lib/underwater/*.js",
   ]),
 ]);
 

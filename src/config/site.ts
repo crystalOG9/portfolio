@@ -1,15 +1,14 @@
 /**
  * Site Metadata & SEO Configuration
- * Phase 02 - Personal Information, Visual Identity & Initial Motion
  */
 
 import type { SeoConfig } from "@/types";
 
 export const siteConfig: SeoConfig = {
-  title: "PIYUSH",
+  title: "Piyush Pawar — Frontend Developer & Creative Engineer",
   description:
-    "Personal portfolio of Piyush. Building modern digital experiences across frontend engineering, interactive 3D, motion, and intelligent automation.",
+    "Personal portfolio of Piyush Pawar. Building intentional web interfaces, interactive 3D studies, motion systems, and thoughtful AI automation.",
   url: "https://piyushpawar.dev",
-  siteName: "PIYUSH",
+  siteName: "Piyush Pawar",
   locale: "en-US",
 };
